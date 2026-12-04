@@ -1,0 +1,23 @@
+name: Data checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Run checks, planted-defect tests and report tests
+        run: npm test
+      - name: Add the check results to the run summary
+        if: always()
+        run: |
+          npm run --silent report >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          npm run --silent report:planted >> "$GITHUB_STEP_SUMMARY"
