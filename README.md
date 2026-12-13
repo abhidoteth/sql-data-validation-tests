@@ -46,6 +46,13 @@ Sample output of `npm run report` (shortened):
 
 `npm test` ends with `tests 30, pass 30, fail 0`.
 
+## Why I chose this
+
+- **Each check returns the bad rows, not just a count.** A failure shows exactly which rows to fix.
+- **Planted defects.** A check that never fails proves nothing, so every must-pass check has to catch one.
+- **Warnings with a baseline.** Old known issues don't block every build, but new bad data does.
+- **Node's built-in SQLite.** There's nothing to install, and every test gets a fresh copy of the database.
+
 ## The checks
 
 Each file in `checks/` starts with a small header and returns the rows that break the rule.
