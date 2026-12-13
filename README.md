@@ -1,11 +1,17 @@
 # sql-data-validation-tests
 
 [![Data checks](https://github.com/abhidoteth/sql-data-validation-tests/actions/workflows/data-checks.yml/badge.svg)](https://github.com/abhidoteth/sql-data-validation-tests/actions/workflows/data-checks.yml)
-![SQL](https://img.shields.io/badge/SQL-SQLite-003B57)
-![Node 22.13+](https://img.shields.io/badge/Node-22.13%2B-339933)
-![No dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 Data-quality checks and reporting queries in plain SQL, run as automated tests on [Chinook](https://github.com/lerocha/chinook-database), a public sample database of a digital music store (customers, invoices, tracks, employees). Every check is a `.sql` file that returns the bad rows; a test fails when it returns any. GitHub Actions runs everything on every push.
+
+**What it shows**
+
+- Data-quality checks written as SQL that returns the bad rows: reconciliation, referential integrity, ranges, formats, duplicates
+- Proof that each check works: every must-pass check is run against a planted defect and must fire
+- Reporting queries with CTEs and window functions (`RANK`, `DENSE_RANK`, `LAG`, `ROW_NUMBER`), tested so the numbers reconcile
+- Warning checks with a baseline, so a known backlog doesn't block the build but new bad data does
+
+**Stack:** SQL (SQLite), Node 22.13+ built-in `node:sqlite` and `node:test`, 0 npm packages, GitHub Actions
 
 | | |
 |---|---|
@@ -26,6 +32,19 @@ npm run report:planted    # the same, on data with planted defects
 ```
 
 Needs Node 22.13 or newer. Each test run builds a fresh in-memory copy of the database from `data/chinook.sql`, so tests never change each other's data.
+
+Sample output of `npm run report` (shortened):
+
+```text
+| Check | Severity | Rows found | Result |
+|---|---|---|---|
+| Every invoice total equals the sum of its lines | error | 0 | pass |
+| Every invoice belongs to a real customer | error | 0 | pass |
+| Same title listed twice on one album | warn | 6 | review (baseline 6) |
+| Artists with no albums | warn | 71 | review (baseline 71) |
+```
+
+`npm test` ends with `tests 30, pass 30, fail 0`.
 
 ## The checks
 
