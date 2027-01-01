@@ -21,6 +21,15 @@ for (const check of loadChecks()) {
     }
     t.diagnostic(`${rows.length} row(s) to review (baseline ${check.baseline})`);
     assert.ok(rows.length <= check.baseline,
-      `${check.file}: ${rows.length} rows, more than the baseline of ${check.baseline}. New ones:\n${sample}`);
+      `${check.file}: ${rows.length} rows, more than the baseline of ${check.baseline}. First ones:\n${sample}`);
   });
 }
+
+// A check helps only if its rows show where to look. This column once said "3, 3",
+// because || binds tighter than / and the whole text was divided by 1000.
+test('the duplicate-titles check shows the track ids and lengths', () => {
+  const check = loadChecks().find((c) => c.file === '20-duplicate-track-titles.sql');
+  const imagine = db.prepare(check.sql).all().find((row) => row.Name === 'Imagine');
+  assert.match(imagine.Tracks, /3262 \(192s\)/);
+  assert.match(imagine.Tracks, /3267 \(219s\)/);
+});
