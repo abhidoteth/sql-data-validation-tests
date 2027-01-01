@@ -2,7 +2,7 @@
 
 [![Data checks](https://github.com/abhidoteth/sql-data-validation-tests/actions/workflows/data-checks.yml/badge.svg)](https://github.com/abhidoteth/sql-data-validation-tests/actions/workflows/data-checks.yml)
 
-Data-quality checks and reporting queries in plain SQL, run as automated tests on [Chinook](https://github.com/lerocha/chinook-database), a public sample database of a digital music store (customers, invoices, tracks, employees). Every check is a `.sql` file that returns the bad rows; a test fails when it returns any. GitHub Actions runs everything on every push.
+Data-quality checks and reporting queries in plain SQL, run as automated tests on [Chinook](https://github.com/lerocha/chinook-database), a public sample database of a digital music store (customers, invoices, tracks, employees). Every check is a `.sql` file that returns the bad rows. If a must-pass check returns any, its test fails. GitHub Actions runs everything on every push and pull request, and once a week.
 
 **What it shows**
 
@@ -123,3 +123,5 @@ scripts/    report.js: Markdown summary that CI adds to each run
 ```
 
 The Chinook database is by Luis Rocha, MIT License.
+
+I'm Abhi Mishra, a QA automation engineer open to remote roles. More of my work: [abhii.pages.dev](https://abhii.pages.dev)

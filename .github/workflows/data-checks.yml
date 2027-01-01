@@ -4,6 +4,8 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "30 5 * * 1" # every Monday at 05:30 UTC
 
 jobs:
   test:
