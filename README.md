@@ -15,7 +15,7 @@ Data-quality checks and reporting queries in plain SQL, run as automated tests o
 
 | | |
 |---|---|
-| **Data checks** | 14: 11 must-pass rules + 3 warnings with a baseline |
+| **Data checks** | 14: 11 must-pass rules + 3 warnings with a baseline. Plus 1 test for the output of check 20 |
 | **Planted-defect tests** | 11: every must-pass check is proven to catch a planted defect |
 | **Report tests** | 5: reporting queries must reconcile with the raw tables |
 | **Real issues found** | 3 in the public data set (below) |
@@ -26,7 +26,7 @@ Data-quality checks and reporting queries in plain SQL, run as automated tests o
 ```bash
 git clone https://github.com/abhidoteth/sql-data-validation-tests.git
 cd sql-data-validation-tests
-npm test                  # all 30 tests
+npm test                  # all 31 tests
 npm run report            # Markdown table of every check and its row count
 npm run report:planted    # the same, on data with planted defects
 ```
@@ -44,7 +44,7 @@ Sample output of `npm run report` (shortened):
 | Artists with no albums | warn | 71 | review (baseline 71) |
 ```
 
-`npm test` ends with `tests 30, pass 30, fail 0`.
+`npm test` ends with `tests 31, pass 31, fail 0`.
 
 ## Why I chose this
 
@@ -91,7 +91,7 @@ HAVING ABS(i.Total - SUM(l.UnitPrice * l.Quantity)) > 0.005;
 
 | Check | Rows | What it is |
 |---|---|---|
-| 20 Same title twice on one album | 6 | e.g. "Imagine" twice on one compilation, "Branch Closing" twice in *The Office, Season 3*. Lengths differ, so each pair is either a duplicate import or a second version that needs its own name ("(Live)", "(Part 2)"). Needs a human decision, so it's a warning |
+| 20 Same title twice on one album | 6 | e.g. "Imagine" twice on one compilation, "Branch Closing" twice in *The Office, Season 3*. Two pairs have the same length to the second ("Company Man", "Not In Portland"), so they look like duplicate imports. The other four differ by 8 to 63 seconds, so they may be second versions that need their own name ("(Live)", "(Part 2)"). Needs a human decision, so it's a warning |
 | 21 Artists with no albums | 71 | Catalog entries that can never be sold |
 | 22 Customers with no phone | 1 | Support can't call this customer back |
 
